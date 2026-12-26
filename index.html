@@ -642,6 +642,16 @@
           <p class="counter" id="qCounter">0 / 300</p>
         </div>
 
+        <div class="field" style="background:linear-gradient(135deg,#fffdf6,#f6eed9);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;">
+          <label class="check" style="align-items:flex-start;width:100%;min-height:auto;gap:12px;">
+            <input type="checkbox" id="artAddon" name="artAddon" style="margin-top:3px;">
+            <span>
+              <b style="display:block;color:var(--navy);font-size:15.5px;">내 사주 맞춤 아트 3종 세트 추가 (+5,000원)</b>
+              <span style="display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-top:3px;">① 원국 본캐 초상화 · ② 용신·개운 그림 · ③ 2027 올해의 부적<br>폰 배경용 클린 원본 3장 + 해설 카드형 3장 (<b>총 6장</b>)</span>
+            </span>
+          </label>
+        </div>
+
         <div class="cta-row">
           <button type="submit" class="btn btn-gold btn-block" id="makeBtn">신청서 양식 만들기</button>
         </div>
@@ -825,12 +835,15 @@
 
   /* ---------- question counter ---------- */
   var q = $("question");
+  var artAddon = $("artAddon");
+  var ART_PRICE = 5000;
   function syncCounter() {
     var n = q.value.length;
     qCounter.textContent = n + " / 300";
     qCounter.classList.toggle("warn", n >= 190);
   }
   q.addEventListener("input", function () { syncCounter(); markStale(); saveDraft(); });
+  artAddon.addEventListener("change", function () { markStale(); saveDraft(); });
 
   /* ---------- draft (sessionStorage only: device-local, cleared with the tab) ---------- */
   function collect() {
@@ -850,7 +863,8 @@
       hh: hSel.value, mm: minSel.value,
       marital: mr ? mr.value : "",
       status: st ? st.value : "",
-      question: q.value.trim()
+      question: q.value.trim(),
+      artAddon: artAddon.checked
     };
   }
   function saveDraft() {
@@ -881,6 +895,7 @@
       if (d.marital) setRadio("marital", d.marital);
       if (d.status) setRadio("status", d.status);
       q.value = typeof d.question === "string" ? d.question.slice(0, 300) : "";
+      artAddon.checked = !!d.artAddon;
     } catch (e) {}
     syncCalendar(); syncTime(); syncCounter();
   }
@@ -958,9 +973,12 @@
   /* ---------- build sheet ---------- */
   function buildSheet(d) {
     var p = PRODUCTS[d.product];
+    var total = p.price + (d.artAddon ? ART_PRICE : 0);
     var lines = [];
     lines.push("[2027 정미년 신년 사주 리포트 신청서]");
     lines.push("· 신청 상품: " + p.name + " (" + money(p.price) + " / " + p.pages + ")");
+    lines.push("· 추가 옵션: " + (d.artAddon ? "내 사주 맞춤 아트 3종 세트 (+5,000원 / 원국·용신·2027 부적 원본+카드형 총 6장)" : "없음"));
+    lines.push("· 총 결제 금액: " + money(total));
     lines.push("· 이름(닉네임): " + d.name);
     lines.push("· 성별: " + d.gender);
     var cal = d.calendar + (d.calendar === "음력" && d.leap ? " · 윤달" : "");
@@ -1011,8 +1029,9 @@
     errorsBox.hidden = true;
     var d = collect();
     var p = PRODUCTS[d.product];
+    var total = p.price + (d.artAddon ? ART_PRICE : 0);
     sheet.value = buildSheet(d);
-    $("stepPrice").textContent = money(p.price) + " (" + p.name + ")";
+    $("stepPrice").textContent = money(total) + " (" + p.name + (d.artAddon ? " + 아트 3종" : "") + ")";
     result.hidden = false;
     staleNote.hidden = true;
     generated = true;
