@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>2027 정미년 맞춤 사주 리포트</title>
+<style>
+  :root{
+    --navy:#14192b;
+    --navy-2:#1d2440;
+    --navy-3:#2a3252;
+    --gold:#d4af63;
+    --gold-deep:#8a6a2b;
+    --gold-line:#c9b073;
+    --ivory:#f9f6ef;
+    --card:#fdfbf6;
+    --cream:#f2ecdc;
+    --ink:#22262f;
+    --muted:#655f52;
+    --line:#ddd2ba;
+    --red:#9c3b2e;
+    --ok:#3f6b4a;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(20,25,43,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 85% -10%, #f3ecd9 0%, rgba(243,236,217,0) 62%),
+      radial-gradient(800px 420px at -10% 30%, #f1ead8 0%, rgba(241,234,216,0) 60%),
+      var(--ivory);
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size:16px;
+    line-height:1.66;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .serif{font-family:"Hahmlet", "Noto Serif KR", Georgia, serif;letter-spacing:-.01em}
+  .wrap{width:min(1080px, 100% - 36px);margin-inline:auto}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  :focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;border-radius:8px;z-index:50}
+  .skip:focus{left:8px}
+  section[id]{scroll-margin-top:64px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(20,25,43,.94);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(212,175,99,.35);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ivory);font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .seal{
+    flex:0 0 auto;width:30px;height:30px;border:1px solid var(--gold);border-radius:6px;
+    display:grid;place-items:center;color:var(--gold);font-size:11px;line-height:1;letter-spacing:0;
+  }
+  .topbar nav{display:flex;gap:4px}
+  .topbar nav a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;
+    color:#e9dfc8;text-decoration:none;font-size:14px;
+  }
+  .topbar nav a:hover{background:rgba(212,175,99,.14);color:#fff}
+  @media (max-width:560px){ .topbar nav a{padding:0 8px;font-size:13px} .brand span.t{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:var(--ivory);
+    background:
+      radial-gradient(680px 420px at 82% 18%, #232b49 0%, rgba(35,43,73,0) 70%),
+      radial-gradient(600px 420px at 8% 96%, #1c2340 0%, rgba(28,35,64,0) 70%),
+      var(--navy);
+    border-bottom:1px solid var(--gold);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:14px;border:1px solid rgba(212,175,99,.22);border-radius:6px;pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1;padding:56px 0 54px;display:grid;gap:30px}
+  .hero-copy{max-width:660px}
+  .sealbig{
+    width:88px;height:88px;border-radius:50%;border:1.5px solid var(--gold);
+    display:grid;place-items:center;position:relative;margin-bottom:24px;
+  }
+  .sealbig::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(212,175,99,.45)}
+  .sealbig .han{font-size:30px;color:var(--gold);line-height:1;letter-spacing:.06em}
+  .eyebrow{color:var(--gold);font-size:13.5px;letter-spacing:.06em;margin-bottom:10px}
+  .hero h1{
+    font-size:clamp(30px, 5.4vw, 52px);
+    line-height:1.24;font-weight:500;letter-spacing:-.02em;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .lead{margin-top:18px;color:#d6cfbd;font-size:clamp(15px,1.7vw,17.5px);line-height:1.75;max-width:56ch}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;
+    font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;
+    transition:transform .08s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn-gold{background:linear-gradient(180deg,#e2c07a,#d4af63);color:#171b2c;box-shadow:0 8px 22px rgba(212,175,99,.28)}
+  .btn-gold:hover{background:linear-gradient(180deg,#ecd08f,#dab86c)}
+  .btn-ghost{background:transparent;color:var(--ivory);border-color:rgba(212,175,99,.6)}
+  .btn-ghost:hover{background:rgba(212,175,99,.12)}
+  .btn-dark{background:var(--navy);color:var(--ivory)}
+  .btn-dark:hover{background:#1f2742}
+  .btn-block{width:100%}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px;padding-top:20px;
+    border-top:1px solid rgba(212,175,99,.25);color:#b9b2a1;font-size:13.5px;
+  }
+  .hero-facts b{color:#efe6d0;font-weight:600}
+  .hero-card{
+    align-self:end;background:rgba(255,255,255,.045);border:1px solid rgba(212,175,99,.35);
+    border-radius:var(--radius);padding:22px 22px 18px;
+  }
+  .hero-card h2{font-size:17px;color:var(--gold);font-weight:500;margin-bottom:12px}
+  .hero-card li{display:flex;gap:10px;padding:7px 0;color:#ddd6c4;font-size:14.5px;border-bottom:1px dashed rgba(212,175,99,.18)}
+  .hero-card li:last-child{border-bottom:0}
+  .hero-card li span.n{color:var(--gold);min-width:18px}
+  @media (min-width:900px){
+    .hero .wrap{grid-template-columns:1.25fr .85fr;align-items:end;padding:74px 0 70px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-head{margin-bottom:26px;max-width:720px}
+  .sec-head .kicker{color:var(--gold-deep);font-size:14px;letter-spacing:.04em;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(24px,3.2vw,34px);line-height:1.3;font-weight:500;color:var(--navy)}
+  .sec-head p{margin-top:10px;color:var(--muted);font-size:15.5px}
+  .rule{width:46px;height:2px;background:var(--gold);margin:12px 0 0;border-radius:2px}
+
+  /* ---------- pricing ---------- */
+  .prices{display:grid;gap:16px;margin-top:8px}
+  @media (min-width:800px){ .prices{grid-template-columns:repeat(3,1fr);align-items:stretch} }
+  .price{
+    position:relative;display:flex;flex-direction:column;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px;box-shadow:var(--shadow);
+  }
+  .price.best{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fffdf7,#fbf5e6);box-shadow:0 16px 40px rgba(138,106,43,.16)}
+  .price .badge{
+    position:absolute;top:-13px;left:24px;background:var(--navy);color:var(--gold);
+    font-size:12.5px;letter-spacing:.04em;padding:5px 12px;border-radius:999px;border:1px solid var(--gold);
+  }
+  .price h3{font-size:21px;font-weight:500;color:var(--navy);line-height:1.3}
+  .price .for{color:var(--muted);font-size:13.5px;margin-top:2px;min-height:22px}
+  .price .amount{display:flex;align-items:baseline;gap:6px;margin:14px 0 2px;color:var(--navy)}
+  .price .amount .num{font-size:36px;line-height:1.1;letter-spacing:-.02em}
+  .price .amount .won{font-size:16px}
+  .price .pages{font-size:13px;color:var(--gold-deep);margin-bottom:12px}
+  .price ul{display:grid;gap:9px;margin:4px 0 20px;flex:1;align-content:start}
+  .price li{display:flex;gap:9px;font-size:14.5px;line-height:1.55;color:#323744}
+  .price li .tick{flex:0 0 auto;color:var(--gold-deep);font-weight:700;font-size:13px;margin-top:3px}
+  .price .pick{min-height:48px}
+  .price.best .pick{background:linear-gradient(180deg,#e2c07a,#d4af63);color:#171b2c;border-color:transparent}
+  .price:not(.best) .pick{background:transparent;border:1px solid var(--line);color:var(--navy)}
+  .price:not(.best) .pick:hover{background:var(--cream)}
+  .price-note{margin-top:14px;color:var(--muted);font-size:13.5px}
+
+  /* ---------- preview ---------- */
+  .preview{background:linear-gradient(180deg, rgba(242,236,220,.55), rgba(249,246,239,0) 70%);border-top:1px solid #ece3cf;border-bottom:1px solid #ece3cf}
+  .preview-grid{display:grid;gap:22px}
+  @media (min-width:860px){ .preview-grid{grid-template-columns:1.05fr .95fr;align-items:start} }
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .toc li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:15px 18px;border-bottom:1px solid #eee6d5}
+  .toc li:last-child{border-bottom:0}
+  .toc .no{color:var(--gold-deep);font-size:13px;letter-spacing:.04em}
+  .toc .tt{font-size:16px;color:var(--navy);line-height:1.4}
+  .toc .dd{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .toc .pg{font-size:13px;color:var(--muted);white-space:nowrap}
+  .compare{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 6px;box-shadow:var(--shadow);overflow:hidden}
+  .compare table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .compare th,.compare td{padding:11px 6px;font-size:13.5px;text-align:center;border-bottom:1px solid #eee6d5;vertical-align:middle}
+  .compare th:first-child,.compare td:first-child{text-align:left;padding-left:10px;width:38%}
+  .compare thead th{color:var(--ivory);background:var(--navy);font-weight:500;font-size:13.5px;border-bottom:2px solid var(--gold)}
+  .compare thead th:first-child{border-radius:10px 0 0 0}
+  .compare thead th:last-child{border-radius:0 10px 0 0}
+  .compare thead th.best{color:var(--gold)}
+  .compare tbody tr:last-child td{border-bottom:0}
+  .compare .y{color:var(--gold-deep);font-weight:700}
+  .compare .n{color:#b6ad99}
+  .compare-note{font-size:13px;color:var(--muted);margin-top:10px;padding:0 6px 6px}
+
+  /* ---------- apply form ---------- */
+  .apply{background:var(--navy);color:var(--ivory);position:relative;overflow:hidden}
+  .apply::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 90% 0%, #232b49 0%, rgba(35,43,73,0) 70%);pointer-events:none}
+  .apply .wrap{position:relative;z-index:1}
+  .apply .sec-head h2{color:var(--ivory)}
+  .apply .sec-head p{color:#c9c1ae}
+  .apply .sec-head .kicker{color:var(--gold)}
+  .form{
+    background:var(--card);color:var(--ink);border-radius:20px;padding:26px 22px 24px;
+    border:1px solid rgba(212,175,99,.5);box-shadow:0 24px 60px rgba(0,0,0,.28);
+  }
+  @media (min-width:760px){ .form{padding:34px 34px 30px} }
+  .field{padding:18px 0;border-bottom:1px dashed #e3d9c3}
+  .field:first-child{padding-top:0}
+  .field:last-of-type{border-bottom:0}
+  .flabel{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:16px;color:var(--navy);font-weight:600;margin-bottom:4px}
+  .flabel .req{font-size:11.5px;color:var(--gold-deep);font-weight:500;letter-spacing:.02em}
+  .flabel .opt{font-size:11.5px;color:var(--muted);font-weight:400}
+  .fhelp{font-size:13px;color:var(--muted);margin:2px 0 10px;line-height:1.55}
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .row > *{min-width:0}
+  input[type="text"], select, textarea{
+    width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;
+    background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.4;
+    -webkit-appearance:none;appearance:none;
+  }
+  select{
+    padding-right:30px;
+    background-image:linear-gradient(45deg, transparent 50%, var(--gold-deep) 50%), linear-gradient(135deg, var(--gold-deep) 50%, transparent 50%);
+    background-position:calc(100% - 16px) 21px, calc(100% - 11px) 21px;
+    background-size:5px 5px, 5px 5px;background-repeat:no-repeat;
+  }
+  select:disabled{background-color:#f1ebdd;color:#9a927f;cursor:not-allowed}
+  @media (max-width:380px){
+    .date-row{gap:6px}
+    .date-row select{font-size:15px;padding:10px 24px 10px 9px;background-position:calc(100% - 13px) 20px, calc(100% - 8px) 20px}
+  }
+  textarea{min-height:104px;resize:vertical;line-height:1.65}
+  input[type="text"]:focus, select:focus, textarea:focus{border-color:var(--gold-deep);outline:2px solid rgba(212,175,99,.45);outline-offset:0}
+  input::placeholder, textarea::placeholder{color:#a79f8c}
+  select:disabled, input:disabled{background:#f1ebdd;color:#9a927f;cursor:not-allowed}
+  .radio-cards{display:grid;gap:10px}
+  @media (min-width:640px){ .radio-cards.three{grid-template-columns:repeat(2,1fr)} }
+  .rc{
+    position:relative;display:block;cursor:pointer;border:1.5px solid var(--line);border-radius:13px;
+    background:#fff;padding:13px 14px;min-height:64px;transition:border-color .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .rc input{position:absolute;opacity:0;pointer-events:none}
+  .rc .rname{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:600;color:var(--navy)}
+  .rc .rprice{font-size:14px;color:var(--gold-deep);margin-top:2px}
+  .rc .rdesc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .rc .mini{font-size:11px;background:var(--navy);color:var(--gold);border-radius:999px;padding:2px 8px;font-weight:500}
+  .rc .dot{position:absolute;top:13px;right:13px;width:18px;height:18px;border-radius:50%;border:1.5px solid #c8bca2;background:#fff}
+  .rc input:checked ~ .dot{border-color:var(--gold-deep);background:radial-gradient(circle, var(--gold-deep) 0 4.5px, #fff 5.5px)}
+  .rc input:checked ~ .rname{color:var(--navy)}
+  .rc:has(input:checked){border-color:var(--gold);background:#fffcf3;box-shadow:0 0 0 3px rgba(212,175,99,.18)}
+  .rc input:focus-visible ~ .dot{outline:2px solid var(--gold-deep);outline-offset:2px}
+  .rc:active{transform:scale(.995)}
+  .seg{display:inline-flex;background:#f1ebdd;border-radius:12px;padding:4px;gap:4px;max-width:100%}
+  .seg label{position:relative;cursor:pointer}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:9px;font-size:15px;color:#5c5647;font-weight:500}
+  .seg input:checked + span{background:var(--navy);color:var(--ivory);box-shadow:0 4px 10px rgba(20,25,43,.2)}
+  .seg input:focus-visible + span{outline:2px solid var(--gold-deep);outline-offset:2px}
+  .check{
+    display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px;color:#323744;
+  }
+  .check input{
+    width:22px;height:22px;margin:0;accent-color:var(--gold-deep);flex:0 0 auto;
+  }
+  .check:has(input:disabled){color:#9a927f;cursor:not-allowed}
+  .date-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+  .time-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:340px}
+  .time-row.dim{opacity:.5}
+  .counter{font-size:12.5px;color:var(--muted);text-align:right;margin-top:4px}
+  .counter.warn{color:var(--red)}
+  .form-errors{
+    border:1px solid #e3b7ac;background:#fbf1ed;color:#7d2f22;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:14.5px;
+  }
+  .form-errors strong{display:block;margin-bottom:4px;font-size:15px}
+  .form-errors li{position:relative;padding-left:12px}
+  .form-errors li::before{content:"•";position:absolute;left:0}
+  .invalid{border-color:#c4675a !important;background:#fff8f6}
+  .field-invalid .flabel{color:var(--red)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .cta-row .btn{flex:1 1 220px}
+  .privacy{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* ---------- result ---------- */
+  .result{margin-top:22px;background:#fffdf7;color:var(--ink);border:1.5px solid var(--gold);border-radius:20px;padding:24px 20px 22px;box-shadow:0 18px 44px rgba(0,0,0,.22)}
+  @media (min-width:760px){ .result{padding:30px 32px 26px} }
+  .result[hidden]{display:none}
+  .result-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .result-head .mark{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+  .result h3{font-size:21px;color:var(--navy);font-weight:500;line-height:1.35}
+  .steps{display:grid;gap:10px;margin:16px 0 18px}
+  @media (min-width:760px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 14px 12px;display:flex;gap:11px;align-items:flex-start}
+  .step .sn{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-deep);display:grid;place-items:center;font-size:14px;font-weight:600}
+  .step b{display:block;font-size:14.5px;color:var(--navy);margin-bottom:1px}
+  .step span.t{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+  .chatlink{color:var(--gold-deep);font-weight:600;border-bottom:1px dashed var(--gold-deep);white-space:nowrap}
+  .result textarea{
+    background:#fffdf6;border:1px solid var(--gold);border-radius:13px;min-height:230px;
+    font-size:15px;line-height:1.72;color:#252a36;padding:16px;
+  }
+  .result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .result-bar .btn{min-height:46px;padding:0 18px;font-size:14.5px}
+  .result-note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .stale{font-size:13px;color:#8a4a1e;background:#fbf0df;border:1px solid #ecd2a8;border-radius:10px;padding:9px 12px;margin-bottom:12px}
+  .stale[hidden]{display:none}
+
+  /* ---------- faq + footer ---------- */
+  .faq{display:grid;gap:10px;margin-top:8px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0 16px}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:54px;font-size:15.5px;color:var(--navy);font-weight:500}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--gold-deep);font-size:20px;line-height:1;flex:0 0 auto}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{padding:0 0 16px;color:#454a56;font-size:14.5px;line-height:1.7}
+  footer{background:var(--navy);color:#aeb2c0;padding:40px 0 calc(52px + env(safe-area-inset-bottom));border-top:1px solid var(--gold)}
+  footer .fwrap{display:grid;gap:16px}
+  footer .fbrand{display:flex;align-items:center;gap:10px;color:var(--ivory);font-size:16px}
+  footer p{font-size:13px;line-height:1.75;max-width:74ch}
+  footer .copy{font-size:12px;color:#7d8092}
+  @media (min-width:760px){ footer .fwrap{grid-template-columns:1fr 1.4fr;gap:30px;align-items:start} }
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#apply">신청 양식으로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="seal serif" aria-hidden="true">丁未</span>
+      <span class="t">2027 정미년 맞춤 사주 리포트</span>
+    </div>
+    <nav aria-label="페이지 이동">
+      <a href="#pricing">가격</a>
+      <a href="#preview">미리보기</a>
+      <a href="#apply">신청하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top" style="padding:0">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="sealbig serif" aria-hidden="true"><span class="han">丁未</span></div>
+        <p class="eyebrow serif">2027 丁未年 · 신년 사주 리포트</p>
+        <h1 class="serif">2027 정미년,<br>내 <em>돈·일·인연</em> 흐름<br>미리 보기</h1>
+        <p class="lead">입춘 2027년 2월 4일부터 2028년 2월 3일까지, 정미년 한 해의 기운을 사주 원국에 맞춰 풀어 드립니다. 태어난 생년월일시로 만든 <b>오직 한 사람의 리포트</b>입니다.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#apply">신청서 작성하기</a>
+          <a class="btn btn-ghost" href="#pricing">가격 · 구성 보기</a>
+        </div>
+        <div class="hero-facts">
+          <span><b>기준</b> 입춘 2027. 2. 4 ~ 2028. 2. 3</span>
+          <span><b>형식</b> A4 PDF · 모바일 열람 최적화</span>
+          <span><b>발송</b> 입금 확인 후 2~3일 이내</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="리포트에 담기는 내용">
+        <h2 class="serif">한 해의 질문에 답하는 순서</h2>
+        <ul>
+          <li><span class="n">1</span><span>내 사주 원국 요약 — 오행 분포와 타고난 그릇</span></li>
+          <li><span class="n">2</span><span>2027 정미년 총운 — 정재·정관, 2026년과의 차이</span></li>
+          <li><span class="n">3</span><span>재물 · 직장/사업 · 관계/연애 — 들어오는 달, 주의할 달</span></li>
+          <li><span class="n">4</span><span>상·하반기 흐름 — 절기 기준 12개월 운행</span></li>
+          <li><span class="n">5</span><span>개운 루틴 &amp; 한 줄 부적 — 2027년의 행운의 열쇠</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker serif">합리적인 세 가지 그릇</p>
+        <h2 class="serif" id="pricing-title">궁금한 깊이만큼 골라 주세요</h2>
+        <p>모든 등급은 신청하신 생년월일시로 새로 계산한 맞춤 리포트입니다. 등급이 올라갈수록 담기는 달의 개수가 늘어납니다.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="prices">
+        <article class="price" aria-labelledby="p-lite">
+          <h3 class="serif" id="p-lite">라이트</h3>
+          <p class="for">처음 보시는 분 · 핵심만</p>
+          <p class="amount"><span class="num serif">9,900</span><span class="won">원</span></p>
+          <p class="pages">약 5~6쪽 · PDF</p>
+          <ul>
+            <li><span class="tick">✓</span>2027 정미년 핵심 총운</li>
+            <li><span class="tick">✓</span>2027년 키워드 3가지</li>
+            <li><span class="tick">✓</span>주의할 달 한눈에 보기</li>
+            <li><span class="tick">✓</span>2026년과 달라지는 점 한 줄 정리</li>
+          </ul>
+          <button type="button" class="btn pick" data-pick="lite">라이트로 신청하기</button>
+        </article>
+
+        <article class="price best" aria-labelledby="p-std">
+          <span class="badge">BEST · 가장 많이 선택</span>
+          <h3 class="serif" id="p-std">스탠다드</h3>
+          <p class="for">한 해를 제대로 챙기고 싶다면</p>
+          <p class="amount"><span class="num serif">19,900</span><span class="won">원</span></p>
+          <p class="pages">약 10~12쪽 · PDF</p>
+          <ul>
+            <li><span class="tick">✓</span>스탠다드 종합 — 총운 · 재물 · 직장/이직 · 연애/가정</li>
+            <li><span class="tick">✓</span>상반기 / 하반기 흐름과 3대 분기점</li>
+            <li><span class="tick">✓</span>개운 팁 · 행운의 열쇠 · 한 줄 부적</li>
+            <li><span class="tick">✓</span>사주 원국 요약과 오행 분포</li>
+          </ul>
+          <button type="button" class="btn pick" data-pick="standard">스탠다드로 신청하기</button>
+        </article>
+
+        <article class="price" aria-labelledby="p-prem">
+          <h3 class="serif" id="p-prem">프리미엄</h3>
+          <p class="for">달마다 미리 계획하고 싶다면</p>
+          <p class="amount"><span class="num serif">29,900</span><span class="won">원</span></p>
+          <p class="pages">약 15~18쪽 · PDF</p>
+          <ul>
+            <li><span class="tick">✓</span>스탠다드의 모든 항목</li>
+            <li><span class="tick">✓</span>1~12월 월별 상세 운세 — 달마다 행동 가이드</li>
+            <li><span class="tick">✓</span>맞춤 질문 1개 핵심 풀이</li>
+            <li><span class="tick">✓</span>월별 주의일 · 행동 체크리스트</li>
+          </ul>
+          <button type="button" class="btn pick" data-pick="premium">프리미엄으로 신청하기</button>
+        </article>
+
+        <article class="price" aria-labelledby="p-love">
+          <h3 class="serif" id="p-love">커플·재회 궁합</h3>
+          <p class="for">썸 · 연인 · 재회 고민이라면</p>
+          <p class="amount"><span class="num serif">29,900</span><span class="won">원</span></p>
+          <p class="pages">2인 분석 · 약 14쪽 · PDF</p>
+          <ul>
+            <li><span class="tick">✓</span>두 사람 일간·속마음 궁합 분석</li>
+            <li><span class="tick">✓</span>연애 스타일 차이 &amp; 오행 보완도</li>
+            <li><span class="tick">✓</span>자주 싸우는 포인트 &amp; 화해법</li>
+            <li><span class="tick">✓</span>2027년 두 사람 연애·재회 타이밍</li>
+          </ul>
+          <button type="button" class="btn pick" data-pick="love">궁합으로 신청하기</button>
+        </article>
+      </div>
+      <p class="price-note">※ 가격은 1부 기준(궁합은 2인 1부)이며, 입금 확인 후 제작이 시작됩니다. 전통 명리(사주) 해석을 바탕으로 한 재미·참고용 콘텐츠입니다.</p>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="preview" id="preview" aria-labelledby="preview-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker serif">미리보기</p>
+        <h2 class="serif" id="preview-title">리포트에는 이런 순서로 담깁니다</h2>
+        <p>스탠다드(샘플 10쪽) 기준 목차입니다. 프리미엄에는 여기에 월별 상세(1~12월)와 맞춤 질문 풀이가 더해집니다.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="preview-grid">
+        <ol class="toc" aria-label="리포트 목차">
+          <li><span class="no serif">Ⅰ</span><div><p class="tt">사주 원국 요약</p><p class="dd">타고난 그릇 — 일간 성향, 오행 분포, 강점과 보완 포인트</p></div><span class="pg">p.03</span></li>
+          <li><span class="no serif">Ⅱ</span><div><p class="tt">2027 정미년 총운</p><p class="dd">정미(丁未)라는 간지, 2026년과의 차이, 한 해의 리듬</p></div><span class="pg">p.04</span></li>
+          <li><span class="no serif">Ⅲ</span><div><p class="tt">재물운 — 돈이 들어오는 문</p><p class="dd">들어오는 달(巳·午·未), 새는 달, 돈 관리 3원칙</p></div><span class="pg">p.05</span></li>
+          <li><span class="no serif">Ⅳ</span><div><p class="tt">직장 · 사업운</p><p class="dd">승진·직책, 이직·이동의 창구, 직장인 체크리스트</p></div><span class="pg">p.06</span></li>
+          <li><span class="no serif">Ⅴ</span><div><p class="tt">관계 · 연애 · 가정운</p><p class="dd">인연의 달, 귀인, 피하면 좋은 관계 패턴</p></div><span class="pg">p.07</span></li>
+          <li><span class="no serif">Ⅵ</span><div><p class="tt">상반기 · 하반기 흐름</p><p class="dd">절기 기준 12개월 운행과 3대 분기점</p></div><span class="pg">p.08</span></li>
+          <li><span class="no serif">Ⅶ</span><div><p class="tt">개운 루틴 &amp; 한 줄 부적</p><p class="dd">보완 오행, 행운의 열쇠, 3단계 루틴, 부적 문구</p></div><span class="pg">p.09</span></li>
+          <li><span class="no serif">Ⅷ</span><div><p class="tt">이용 안내 및 면책</p><p class="dd">프리미엄 안내, 자주 묻는 질문, 읽을 때 유의할 점</p></div><span class="pg">p.10</span></li>
+        </ol>
+
+        <div>
+          <div class="compare" role="region" aria-label="등급별 포함 범위 비교" tabindex="0">
+            <table>
+              <caption class="sr-only" style="position:absolute;left:-999px">등급별 포함 범위 비교</caption>
+              <thead>
+                <tr><th scope="col">포함 범위</th><th scope="col">라이트</th><th scope="col" class="best">스탠다드</th><th scope="col">프리미엄</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>핵심 총운 · 키워드 3 · 주의할 달</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>사주 원국 요약 · 오행 분포</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>재물 · 직장/이직 · 연애/가정</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>상·하반기 흐름 · 개운 팁</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>1~12월 월별 상세 운세</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+                <tr><td>맞춤 질문 1개 핵심 풀이</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+                <tr><td>분량</td><td>5~6쪽</td><td><b>10~12쪽</b></td><td>15~18쪽</td></tr>
+              </tbody>
+            </table>
+            <p class="compare-note">모든 등급 공통: 입춘(2027. 2. 4) ~ 2028 입춘 전 기준 · 절기 월운 · A4 PDF 발송</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="apply" id="apply" aria-labelledby="apply-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker serif">신청서</p>
+        <h2 class="serif" id="apply-title">세 가지만 적으면 신청서가 완성됩니다</h2>
+        <p>아래 내용을 채우고 <b>「신청서 양식 만들기」</b>를 누르면, 카카오톡 오픈채팅에 그대로 붙여넣을 신청서가 만들어집니다.</p>
+        <div class="rule"></div>
+      </div>
+
+      <form class="form" id="applyForm" novalidate autocomplete="off">
+        <div class="form-errors" id="formErrors" role="alert" tabindex="-1" hidden>
+          <strong>아직 비어 있는 칸이 있어요</strong>
+          <ul id="errorList"></ul>
+        </div>
+
+        <!-- 상품 -->
+        <div class="field" data-field="product">
+          <div class="flabel"><span>1. 상품 선택</span><span class="req">필수</span></div>
+          <p class="fhelp">가장 궁금한 것에 맞춰 골라 주세요. 언제든 바꿀 수 있어요.</p>
+          <div class="radio-cards three" role="radiogroup" aria-label="상품 선택">
+            <label class="rc">
+              <input type="radio" name="product" value="lite">
+              <span class="rname">라이트</span>
+              <span class="rprice">9,900원 · 약 5~6쪽</span>
+              <span class="rdesc">핵심 총운 + 키워드 3 + 주의할 달</span>
+              <span class="dot" aria-hidden="true"></span>
+            </label>
+            <label class="rc">
+              <input type="radio" name="product" value="standard" checked>
+              <span class="rname">스탠다드 <span class="mini">BEST</span></span>
+              <span class="rprice">19,900원 · 약 10~12쪽</span>
+              <span class="rdesc">총운·재물·직장·연애 + 상하반기 + 개운 팁</span>
+              <span class="dot" aria-hidden="true"></span>
+            </label>
+            <label class="rc">
+              <input type="radio" name="product" value="premium">
+              <span class="rname">프리미엄</span>
+              <span class="rprice">29,900원 · 약 15~18쪽</span>
+              <span class="rdesc">스탠다드 + 1~12월 월별 상세 + 맞춤 질문 1개</span>
+              <span class="dot" aria-hidden="true"></span>
+            </label>
+            <label class="rc">
+              <input type="radio" name="product" value="love">
+              <span class="rname">커플·재회 궁합 <span class="mini">HOT</span></span>
+              <span class="rprice">29,900원 · 2인 14쪽</span>
+              <span class="rdesc">속마음·끌림·싸움포인트·재회 타이밍</span>
+              <span class="dot" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 이름 -->
+        <div class="field" data-field="name">
+          <label class="flabel" for="name"><span>2. 이름 또는 닉네임</span><span class="req">필수</span></label>
+          <p class="fhelp">리포트 표지와 인사말에 표시될 이름이에요. 실명이 아니어도 괜찮아요.</p>
+          <input type="text" id="name" name="name" maxlength="20" placeholder="예: 서연 / 귤님" autocomplete="off">
+        </div>
+
+        <!-- 성별 + 양력/음력 -->
+        <div class="field" data-field="gender">
+          <div class="flabel"><span>3. 성별</span><span class="req">필수</span></div>
+          <div class="seg" role="radiogroup" aria-label="성별">
+            <label><input type="radio" name="gender" value="여성"><span>여성</span></label>
+            <label><input type="radio" name="gender" value="남성"><span>남성</span></label>
+          </div>
+        </div>
+
+        <div class="field" data-field="calendar">
+          <div class="flabel"><span>4. 양력 / 음력</span><span class="req">필수</span></div>
+          <p class="fhelp">생일을 적어 주신 기준을 골라 주세요. 음력이면 윤달 여부도 함께 체크해 주세요.</p>
+          <div class="row" style="align-items:center;gap:14px 18px">
+            <div class="seg" role="radiogroup" aria-label="양력 음력">
+              <label><input type="radio" name="calendar" value="양력" checked><span>양력</span></label>
+              <label><input type="radio" name="calendar" value="음력"><span>음력</span></label>
+            </div>
+            <label class="check" for="leap">
+              <input type="checkbox" id="leap" name="leap" disabled>
+              <span>윤달이에요</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 생년월일 -->
+        <div class="field" data-field="birth">
+          <div class="flabel"><span>5. 생년월일</span><span class="req">필수</span></div>
+          <p class="fhelp">출생 연도 · 월 · 일을 차례로 골라 주세요.</p>
+          <div class="date-row">
+            <select id="birthYear" name="birthYear" aria-label="출생 연도">
+              <option value="">연도</option>
+            </select>
+            <select id="birthMonth" name="birthMonth" aria-label="출생 월">
+              <option value="">월</option>
+            </select>
+            <select id="birthDay" name="birthDay" aria-label="출생 일">
+              <option value="">일</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 태어난 시간 -->
+        <div class="field" data-field="time">
+          <div class="flabel"><span>6. 태어난 시간</span><span class="opt">모르면 체크</span></div>
+          <p class="fhelp">시간을 알면 시주(時柱)까지 정확하게 풀 수 있어요. 시만 고르고 분은 비워 두셔도 돼요(00분 기준). 모르셔도 시간을 뺀 나머지로 충분히 읽힙니다.</p>
+          <label class="check" for="timeUnknown" style="margin-bottom:8px">
+            <input type="checkbox" id="timeUnknown" name="timeUnknown">
+            <span>태어난 시간을 몰라요</span>
+          </label>
+          <div class="time-row" id="timeRow">
+            <select id="birthHour" name="birthHour" aria-label="출생 시">
+              <option value="">시 (0~23)</option>
+            </select>
+            <select id="birthMinute" name="birthMinute" aria-label="출생 분">
+              <option value="">분 (모르면 비움)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 질문 -->
+        <div class="field" data-field="question">
+          <label class="flabel" for="question"><span>7. 궁금한 질문 1개 (궁합은 상대방 정보 포함)</span><span class="opt">선택 · 300자 이내</span></label>
+          <p class="fhelp">가장 알고 싶은 것 하나를 적어 주세요. <b>커플·재회 궁합</b>을 고르신 분은 여기에 <b>상대방 이름(별명)·성별·양/음력·생년월일(시간 모르면 생략)</b>과 관계(썸/연인/전연인)를 함께 적어 주세요!</p>
+          <textarea id="question" name="question" maxlength="300" placeholder="예: 2027년 이직해도 될까요? / [궁합] 상대: 민수(남), 양력 1998.05.12, 재회 가능성 궁금해요."></textarea>
+          <p class="counter" id="qCounter">0 / 300</p>
+        </div>
+
+        <div class="cta-row">
+          <button type="submit" class="btn btn-gold btn-block" id="makeBtn">신청서 양식 만들기</button>
+        </div>
+        <p class="privacy">작성한 내용은 이 기기에만 임시로 저장되며(브라우저를 닫으면 사라질 수 있어요), 「신청서 양식 만들기」를 누르면 복사용 신청서가 생성됩니다. 입력하신 생년월일시는 리포트 제작 목적으로만 사용합니다.</p>
+      </form>
+
+      <!-- RESULT -->
+      <div class="result" id="result" hidden>
+        <div class="result-head">
+          <span class="mark" aria-hidden="true">✓</span>
+          <h3 class="serif">신청서 양식이 완성됐어요 — 아래 3단계로 보내 주세요</h3>
+        </div>
+        <p class="stale" id="staleNote" hidden>입력 내용이 바뀌었어요. 「신청서 양식 만들기」를 다시 눌러 새 신청서로 바꿔 주세요.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="sn" aria-hidden="true">1</span>
+            <div><b>복사해서 오픈채팅에 붙여넣기</b><span class="t">아래 신청서 내용을 복사해 <a href="https://open.kakao.com/o/spMO462i" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700;text-decoration:underline">카카오톡 오픈채팅</a>에 그대로 붙여넣어 보내 주세요.</span></div>
+          </li>
+          <li class="step">
+            <span class="sn" aria-hidden="true">2</span>
+            <div><b>입금 안내 확인 후 입금</b><span class="t">오픈채팅으로 상품과 금액(<span id="stepPrice">19,900원</span>)을 확인하시고 입금하시면 접수가 확정됩니다.</span></div>
+          </li>
+          <li class="step">
+            <span class="sn" aria-hidden="true">3</span>
+            <div><b>PDF 리포트 수령</b><span class="t">입금 확인 후 2~3일 이내에 입력하신 이름으로 만든 PDF를 보내 드립니다.</span></div>
+          </li>
+        </ol>
+
+        <label class="flabel" for="sheet" style="color:var(--navy)">복사할 신청서 내용 <span class="opt">(아래 글을 길게 눌러 전체 선택 → 복사)</span></label>
+        <textarea id="sheet" readonly aria-label="복사할 신청서 내용"></textarea>
+        <div class="result-bar">
+          <button type="button" class="btn btn-dark" id="selectAllBtn">전체 선택하기</button>
+          <a class="btn btn-ghost" href="#apply" style="color:var(--navy);border-color:var(--line)" id="editBtn">내용 수정하기</a>
+        </div>
+        <a href="https://open.kakao.com/o/spMO462i" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:12px;border-radius:12px;background:#FEE500;color:#191919;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.08)">카톡 오픈채팅 열기 (여기로 붙여넣기) →</a>
+        <p class="result-note">휴대폰에서는 위 글자를 길게 눌러 <b>전체 선택 → 복사</b>한 뒤, 노란색 <b>카톡 오픈채팅 열기</b> 버튼을 눌러 채팅창에 붙여넣어 보내시면 접수 끝이에요!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker serif">자주 묻는 질문</p>
+        <h2 class="serif" id="faq-title">신청 전에 많이 묻는 것들</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>태어난 시간을 몰라도 되나요?</summary>
+          <p>됩니다. 시간을 모르시면 신청서에서 「태어난 시간을 몰라요」를 체크해 주세요. 시주를 비워 두고 성향·재물·직장·관계를 풀어 드립니다.</p>
+        </details>
+        <details>
+          <summary>음력이나 윤달 생일도 신청할 수 있나요?</summary>
+          <p>됩니다. 「음력」을 고르고 윤달이면 「윤달이에요」를 체크해 주세요. 만세력 기준으로 변환해 드립니다.</p>
+        </details>
+        <details>
+          <summary>리포트는 언제, 어떻게 받나요?</summary>
+          <p>오픈채팅으로 신청서를 보내고 입금이 확인되면, 2~3일 이내에 입력하신 이름이 들어간 A4 PDF 파일로 보내 드립니다. 제작 순서에 따라 조금 더 걸릴 수 있어요.</p>
+        </details>
+        <details>
+          <summary>운세가 맞나요? 정해진 미래를 알려 주나요?</summary>
+          <p>아니요. 이 리포트는 전통 명리학(사주) 해석을 바탕으로 한 재미·참고용 콘텐츠입니다. 미래를 확정적으로 예언하지 않으며, 투자·의료·법률 등 중요한 결정의 유일한 근거로 삼지 마세요. 좋은 달에 힘을 싣고 조심할 달에 대비하는 '지도'로 활용해 주세요.</p>
+        </details>
+        <details>
+          <summary>제 개인정보는 어떻게 되나요?</summary>
+          <p>입력하신 생년월일시와 질문은 리포트 제작 목적으로만 사용하고, 발송 완료 후 안전하게 파기합니다. 이 안내 페이지는 인터넷으로 아무것도 전송하지 않으므로, 작성 내용은 아래 「신청서 양식 만들기」로 만든 글을 직접 오픈채팅에 보내실 때에만 상담으로 전달됩니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fwrap">
+    <div>
+      <div class="fbrand"><span class="seal serif" aria-hidden="true">丁未</span><span class="serif">2027 정미년 맞춤 사주 리포트</span></div>
+      <p class="copy" style="margin-top:12px">© 2027 丁未年 新年四柱 리포트 · STANDARD EDITION</p>
+    </div>
+    <div>
+      <p><b style="color:#e6dcc6">면책 안내</b> — 본 리포트는 전통 명리학(사주) 해석을 바탕으로 한 참고·오락용 콘텐츠입니다. 미래를 확정적으로 예언하거나 특정 행동을 강요하지 않습니다. 투자·의료·법률·시험·계약 등 중요한 결정의 유일한 근거로 삼지 마시고, 전문가의 조언과 함께 판단해 주세요. 모든 운세는 가능성과 흐름에 대한 안내이며, 선택과 결과는 본인의 몫입니다.</p>
+      <p style="margin-top:8px"><b style="color:#e6dcc6">문의</b> — <a href="https://open.kakao.com/o/spMO462i" target="_blank" rel="noopener" style="color:#f5d68a;text-decoration:underline">카카오톡 오픈채팅 바로 가기</a> (https://open.kakao.com/o/spMO462i)</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PRODUCTS = {
+    lite: { name: "라이트", price: 9900, pages: "약 5~6쪽", desc: "2027 핵심 총운 + 키워드 3 + 주의할 달" },
+    standard: { name: "스탠다드", price: 19900, pages: "약 10~12쪽", desc: "2027 종합(총운·재물·직장/이직·연애/가정) + 상·하반기 흐름 + 개운 팁" },
+    premium: { name: "프리미엄", price: 29900, pages: "약 15~18쪽", desc: "스탠다드 전체 + 1~12월 월별 상세 + 맞춤 질문 1개 핵심 풀이" },
+    love: { name: "커플·재회 궁합", price: 29900, pages: "2인 약 14쪽", desc: "두 사람 일간·속마음 궁합 + 싸움포인트·화해법 + 2027 연애·재회 타이밍" }
+  };
+  var STORE_KEY = "saju-apply-draft-v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("applyForm");
+  var result = $("result");
+  var sheet = $("sheet");
+  var errorsBox = $("formErrors");
+  var errorList = $("errorList");
+  var staleNote = $("staleNote");
+  var qCounter = $("qCounter");
+
+  function money(n) { return n.toLocaleString("ko-KR") + "원"; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ---------- select options ---------- */
+  var ySel = $("birthYear"), mSel = $("birthMonth"), dSel = $("birthDay");
+  var hSel = $("birthHour"), minSel = $("birthMinute");
+  (function fill() {
+    var y, m, d, h, mm, o;
+    for (y = 2014; y >= 1920; y--) {
+      o = document.createElement("option"); o.value = String(y); o.textContent = y + "년"; ySel.appendChild(o);
+    }
+    for (m = 1; m <= 12; m++) {
+      o = document.createElement("option"); o.value = String(m); o.textContent = m + "월"; mSel.appendChild(o);
+    }
+    for (d = 1; d <= 31; d++) {
+      o = document.createElement("option"); o.value = String(d); o.textContent = d + "일"; dSel.appendChild(o);
+    }
+    for (h = 0; h <= 23; h++) {
+      o = document.createElement("option"); o.value = String(h); o.textContent = pad2(h) + "시"; hSel.appendChild(o);
+    }
+    for (mm = 0; mm <= 50; mm += 10) {
+      o = document.createElement("option"); o.value = String(mm); o.textContent = pad2(mm) + "분"; minSel.appendChild(o);
+    }
+  })();
+
+  function daysInMonth(y, m, lunar) {
+    if (lunar) return 30;
+    if (!y || !m) return 31;
+    return new Date(y, m, 0).getDate();
+  }
+  function refreshDays() {
+    var cal = form.querySelector('input[name="calendar"]:checked');
+    var lunar = cal && cal.value === "음력";
+    var y = parseInt(ySel.value, 10) || 0;
+    var m = parseInt(mSel.value, 10) || 0;
+    var keep = dSel.value;
+    var max = daysInMonth(y, m, lunar);
+    var o, i;
+    while (dSel.options.length > 1) dSel.remove(1);
+    for (i = 1; i <= max; i++) {
+      o = document.createElement("option"); o.value = String(i); o.textContent = i + "일"; dSel.appendChild(o);
+    }
+    if (keep && parseInt(keep, 10) <= max) dSel.value = keep;
+  }
+
+  /* ---------- calendar / leap & time unknown ---------- */
+  var leap = $("leap");
+  function syncCalendar() {
+    var cal = form.querySelector('input[name="calendar"]:checked');
+    var lunar = cal && cal.value === "음력";
+    leap.disabled = !lunar;
+    if (!lunar) leap.checked = false;
+    refreshDays();
+  }
+  var radiosCal = form.querySelectorAll('input[name="calendar"]');
+  for (var i = 0; i < radiosCal.length; i++) radiosCal[i].addEventListener("change", function () { syncCalendar(); markStale(); saveDraft(); });
+
+  var timeUnknown = $("timeUnknown");
+  var timeRow = $("timeRow");
+  function syncTime() {
+    var unk = timeUnknown.checked;
+    hSel.disabled = unk; minSel.disabled = unk;
+    timeRow.classList.toggle("dim", unk);
+    if (unk) { hSel.value = ""; minSel.value = ""; }
+  }
+  timeUnknown.addEventListener("change", function () { syncTime(); markStale(); saveDraft(); });
+
+  ySel.addEventListener("change", function () { refreshDays(); markStale(); saveDraft(); });
+  mSel.addEventListener("change", function () { refreshDays(); markStale(); saveDraft(); });
+  dSel.addEventListener("change", function () { markStale(); saveDraft(); });
+  hSel.addEventListener("change", function () { markStale(); saveDraft(); });
+  minSel.addEventListener("change", function () { markStale(); saveDraft(); });
+
+  /* ---------- question counter ---------- */
+  var q = $("question");
+  function syncCounter() {
+    var n = q.value.length;
+    qCounter.textContent = n + " / 300";
+    qCounter.classList.toggle("warn", n >= 190);
+  }
+  q.addEventListener("input", function () { syncCounter(); markStale(); saveDraft(); });
+
+  /* ---------- draft (sessionStorage only: device-local, cleared with the tab) ---------- */
+  function collect() {
+    var p = form.querySelector('input[name="product"]:checked');
+    var g = form.querySelector('input[name="gender"]:checked');
+    var c = form.querySelector('input[name="calendar"]:checked');
+    return {
+      product: p ? p.value : "",
+      name: $("name").value.trim(),
+      gender: g ? g.value : "",
+      calendar: c ? c.value : "양력",
+      leap: leap.checked,
+      y: ySel.value, m: mSel.value, d: dSel.value,
+      unknown: timeUnknown.checked,
+      hh: hSel.value, mm: minSel.value,
+      question: q.value.trim()
+    };
+  }
+  function saveDraft() {
+    try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(collect())); } catch (e) {}
+  }
+  function setRadio(name, value) {
+    var list = form.querySelectorAll('input[name="' + name + '"]');
+    for (var j = 0; j < list.length; j++) list[j].checked = (list[j].value === value);
+  }
+  function restoreDraft() {
+    var raw = null;
+    try { raw = window.sessionStorage.getItem(STORE_KEY); } catch (e) {}
+    if (!raw) { syncCalendar(); syncTime(); syncCounter(); return; }
+    try {
+      var d = JSON.parse(raw);
+      if (d.product && PRODUCTS[d.product]) setRadio("product", d.product);
+      if (typeof d.name === "string") $("name").value = d.name.slice(0, 20);
+      if (d.gender) setRadio("gender", d.gender);
+      setRadio("calendar", d.calendar === "음력" ? "음력" : "양력");
+      leap.disabled = d.calendar !== "음력";
+      leap.checked = d.calendar === "음력" && !!d.leap;
+      ySel.value = d.y || ""; mSel.value = d.m || "";
+      refreshDays();
+      dSel.value = d.d || "";
+      timeUnknown.checked = !!d.unknown;
+      syncTime();
+      if (!d.unknown) { hSel.value = d.hh || ""; minSel.value = d.mm || ""; }
+      q.value = typeof d.question === "string" ? d.question.slice(0, 300) : "";
+    } catch (e) {}
+    syncCalendar(); syncTime(); syncCounter();
+  }
+
+  /* ---------- stale notice ---------- */
+  var generated = false;
+  function markStale() {
+    if (generated) staleNote.hidden = false;
+  }
+  $("name").addEventListener("input", function () { markStale(); saveDraft(); });
+  var radios = form.querySelectorAll('input[type="radio"]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener("change", function () { markStale(); saveDraft(); clearInvalid(this); });
+  }
+
+  /* ---------- validation ---------- */
+  function fieldOf(el) { var f = el.closest ? el.closest(".field") : null; return f; }
+  function markInvalid(el) {
+    var f = fieldOf(el);
+    if (f) f.classList.add("field-invalid");
+    if (el && el.classList) el.classList.add("invalid");
+  }
+  function clearInvalid(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove("invalid");
+    var f = fieldOf(el);
+    if (f) {
+      var still = f.querySelector(".invalid");
+      if (!still) f.classList.remove("field-invalid");
+    }
+  }
+  function clearAllInvalid() {
+    var list = form.querySelectorAll(".invalid");
+    for (var k = 0; k < list.length; k++) list[k].classList.remove("invalid");
+  }
+
+  function validate() {
+    var errs = [];
+    var d = collect();
+    var firstEl = null;
+    function add(msg, el) {
+      errs.push(msg);
+      if (el) { markInvalid(el); if (!firstEl) firstEl = el; }
+    }
+    clearAllInvalid();
+
+    if (!d.product) add("상품을 선택해 주세요.", form.querySelector('input[name="product"]'));
+    if (!d.name) add("이름 또는 닉네임을 적어 주세요.", $("name"));
+    else if (d.name.length > 20) add("이름은 20자 이내로 적어 주세요.", $("name"));
+    if (!d.gender) add("성별을 선택해 주세요.", form.querySelector('input[name="gender"]'));
+    if (!d.calendar) add("양력 / 음력을 선택해 주세요.", form.querySelector('input[name="calendar"]'));
+
+    if (!d.y) add("출생 연도를 골라 주세요.", ySel);
+    if (!d.m) add("출생 월을 골라 주세요.", mSel);
+    if (!d.d) add("출생 일을 골라 주세요.", dSel);
+    if (d.y && d.m && d.d) {
+      var y = parseInt(d.y, 10), m = parseInt(d.m, 10), dd = parseInt(d.d, 10);
+      if (d.calendar !== "음력") {
+        var real = new Date(y, m - 1, dd);
+        if (real.getFullYear() !== y || real.getMonth() !== m - 1 || real.getDate() !== dd) {
+          add("생년월일이 달력에 없는 날짜예요. 다시 확인해 주세요.", dSel);
+        }
+      }
+    } else if (!d.y || !d.m || !d.d) {
+      // 위에서 이미 각각 안내했습니다.
+    }
+
+    if (!d.unknown) {
+      if (!d.hh) add("태어난 시간(시)을 고르거나 「태어난 시간을 몰라요」를 체크해 주세요.", hSel);
+    }
+    if (d.question.length > 300) add("질문은 300자 이내로 적어 주세요.", q);
+    return { errs: errs, firstEl: firstEl };
+  }
+
+  /* ---------- build sheet ---------- */
+  function buildSheet(d) {
+    var p = PRODUCTS[d.product];
+    var lines = [];
+    lines.push("[2027 정미년 신년 사주 리포트 신청서]");
+    lines.push("· 신청 상품: " + p.name + " (" + money(p.price) + " / " + p.pages + ")");
+    lines.push("· 이름(닉네임): " + d.name);
+    lines.push("· 성별: " + d.gender);
+    var cal = d.calendar + (d.calendar === "음력" && d.leap ? " · 윤달" : "");
+    lines.push("· 생년월일: " + cal + " " + d.y + "년 " + d.m + "월 " + d.d + "일");
+    if (d.unknown) {
+      lines.push("· 태어난 시간: 모름 (시간 없이 풀이)");
+    } else if (!d.mm) {
+      lines.push("· 태어난 시간: " + pad2(parseInt(d.hh, 10)) + "시 (분은 몰라 00분 기준)");
+    } else {
+      lines.push("· 태어난 시간: " + pad2(parseInt(d.hh, 10)) + "시 " + pad2(parseInt(d.mm, 10)) + "분");
+    }
+    lines.push("· 궁금한 질문: " + (d.question ? d.question : "(없음)"));
+    lines.push("");
+    lines.push("— 위 내용으로 신청합니다. 입금 안내 받은 뒤 입금하겠습니다.");
+    lines.push("— 입금 확인 후 2~3일 이내 PDF로 발송됩니다.");
+    lines.push("— 문의: 카카오톡 오픈채팅 https://open.kakao.com/o/spMO462i");
+    return lines.join("\n");
+  }
+
+  function selectSheet() {
+    try {
+      sheet.focus({ preventScroll: true });
+    } catch (e) { sheet.focus(); }
+    try { sheet.select(); } catch (e2) {}
+    try { sheet.setSelectionRange(0, sheet.value.length); } catch (e3) {}
+  }
+
+  /* ---------- submit ---------- */
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = validate();
+    if (v.errs.length) {
+      errorList.innerHTML = "";
+      for (var k = 0; k < v.errs.length; k++) {
+        var li = document.createElement("li");
+        li.textContent = v.errs[k];
+        errorList.appendChild(li);
+      }
+      errorsBox.hidden = false;
+      result.hidden = true;
+      generated = false;
+      try { errorsBox.focus({ preventScroll: true }); } catch (e) { errorsBox.focus(); }
+      scrollToEl(errorsBox);
+      return;
+    }
+    errorsBox.hidden = true;
+    var d = collect();
+    var p = PRODUCTS[d.product];
+    sheet.value = buildSheet(d);
+    $("stepPrice").textContent = money(p.price) + " (" + p.name + ")";
+    result.hidden = false;
+    staleNote.hidden = true;
+    generated = true;
+    saveDraft();
+    selectSheet();
+    scrollToEl(result, true);
+  });
+
+  function scrollToEl(el, focusSheet) {
+    try {
+      var r = el.getBoundingClientRect();
+      var y = window.pageYOffset + r.top - 70;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    } catch (e) {
+      try { el.scrollIntoView(true); } catch (e2) {}
+    }
+    if (focusSheet) {
+      setTimeout(selectSheet, 350);
+    }
+  }
+
+  $("selectAllBtn").addEventListener("click", function () {
+    selectSheet();
+    this.textContent = "전체 선택됨 ✓";
+    var btn = this;
+    setTimeout(function () { btn.textContent = "전체 선택하기"; }, 1800);
+  });
+  sheet.addEventListener("click", selectSheet);
+  sheet.addEventListener("focus", selectSheet);
+
+  /* ---------- pricing buttons -> pick product & go to form ---------- */
+  var picks = document.querySelectorAll("[data-pick]");
+  for (var pi = 0; pi < picks.length; pi++) {
+    picks[pi].addEventListener("click", function () {
+      var val = this.getAttribute("data-pick");
+      setRadio("product", val);
+      saveDraft();
+      markStale();
+      clearInvalid(this);
+      var target = document.getElementById("apply");
+      try {
+        var y = window.pageYOffset + target.getBoundingClientRect().top - 60;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      } catch (e) { target.scrollIntoView(true); }
+      try { $("name").focus({ preventScroll: true }); } catch (e2) {}
+    });
+  }
+
+  /* ---------- init ---------- */
+  restoreDraft();
+  window.addEventListener("pageshow", function () { /* no-op: kept for bfcache consistency */ });
+})();
+</script>
+</body>
+</html>

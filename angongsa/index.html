@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>안공사 공식 광고·제휴 안내</title>
+<style>
+  /*
+   * Look explorations:
+   * 1. Warm forest-green & sunlit-amber town magazine media kit (Anseong Gongdo community press)
+   * 2. Glossy department-store floor directory in matte brass and charcoal
+   * 3. Neon arcade price board in dark cobalt
+   * Selected: #1 — warm forest-green hero (#13382C), crisp ivory reading ground (#F7F4EC),
+   * sunlit amber accent (#C87D20) reflecting manager "따뜻한햇살" and local Anseong neighborhood warmth.
+   */
+  :root {
+    --forest: #13382c;
+    --forest-mid: #1d4d3e;
+    --ground: #f7f4ec;
+    --surface: #ffffff;
+    --ink: #1a211e;
+    --muted: #525e59;
+    --line: rgba(19, 56, 44, 0.12);
+    --amber: #c87d20;
+    --amber-soft: #f7ebd4;
+    --green-soft: #e6efe9;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(155deg, #0f2d23 0%, #164032 55%, #1d5140 100%);
+    color: #fff;
+    padding: 44px 0 38px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 125, 32, 0.28) 0%, rgba(200, 125, 32, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    color: #f4e6c9;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: clamp(30px, 6vw, 46px);
+    line-height: 1.16;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 span { color: #f6bd60; }
+  .hero p {
+    margin: 0 0 26px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 580px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .stat strong {
+    display: block;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .stat span {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 36px 0 8px;
+  }
+  .sec-title {
+    margin: 0 0 6px;
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--forest);
+    letter-spacing: -0.01em;
+  }
+  .sec-sub {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* PLANS */
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .plans { grid-template-columns: repeat(3, 1fr); }
+  }
+  .plans-sub {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (min-width: 720px) {
+    .plans-sub { grid-template-columns: repeat(2, 1fr); }
+  }
+  .plan {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .plan.best {
+    border-color: var(--amber);
+    box-shadow: 0 10px 28px rgba(19, 56, 44, 0.08);
+    background: linear-gradient(180deg, #fffdf8 0%, #ffffff 40%);
+  }
+  .plan-tag {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .plan.best .plan-tag {
+    background: var(--amber);
+    color: #fff;
+  }
+  .plan h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    color: var(--ink);
+  }
+  .price {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--forest);
+    margin: 4px 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .plan ul {
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    flex: 1;
+  }
+  .plan li {
+    font-size: 14.5px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(19, 56, 44, 0.1);
+  }
+  .plan li:last-child { border-bottom: none; }
+  .plan-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    background: var(--green-soft);
+    color: var(--forest);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .plan.best .plan-btn {
+    background: var(--forest);
+    color: #fff;
+  }
+  .plan-btn:active { transform: scale(0.98); }
+
+  .banner-gift {
+    margin-top: 14px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(200, 125, 32, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #5b380b;
+  }
+  .banner-gift strong { color: #3d2405; }
+
+  /* STEPS */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .steps { grid-template-columns: repeat(4, 1fr); }
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .step-num {
+    display: inline-block;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  .step strong {
+    display: block;
+    font-size: 15.5px;
+    margin-bottom: 4px;
+  }
+  .step span {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* CATEGORIES */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  /* RULES & FAQ */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+  }
+  .rules {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14.5px;
+  }
+  .rules li { margin-bottom: 8px; }
+  .rules li:last-child { margin-bottom: 0; }
+
+  .agree-box {
+    margin-top: 16px;
+    background: var(--green-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    min-height: 48px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--forest);
+  }
+  .agree-box input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--forest);
+  }
+
+  /* SUMMARY FORM */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  label.field {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  input[type="text"], input[type="tel"], select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fcfbf7;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  textarea { min-height: 90px; resize: vertical; }
+
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  @media (min-width: 680px) {
+    .cta-row { grid-template-columns: 1fr 1fr; }
+  }
+  .btn-primary, .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    padding: 0 18px;
+    transition: transform 0.12s ease;
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: #fff;
+  }
+  .btn-secondary {
+    background: var(--amber);
+    color: #fff;
+  }
+  .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+
+  .copied-toast {
+    display: none;
+    margin-top: 12px;
+    background: #13382c;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .copied-toast.show { display: block; }
+
+  .faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .faq details:last-child { border-bottom: none; padding-bottom: 0; }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 36px;
+  }
+  .faq p {
+    margin: 8px 0 2px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .charity {
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .note-draft {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Dark mode support */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0e1613;
+      --surface: #16231e;
+      --ink: #f1f4f2;
+      --muted: #b0beb8;
+      --line: rgba(255, 255, 255, 0.12);
+      --green-soft: #1f332b;
+      --amber-soft: #2e2414;
+    }
+    .plan.best {
+      background: linear-gradient(180deg, #212018 0%, #16231e 50%);
+    }
+    .banner-gift { color: #f4d8a8; }
+    .banner-gift strong { color: #ffe8c2; }
+    input[type="text"], input[type="tel"], select, textarea {
+      background: #101b17;
+      color: #f1f4f2;
+    }
+    .sec-title { color: #eaf2ee; }
+    .price { color: #9be0c4; }
+    .chip { color: #dff2e8; }
+    .agree-box { color: #dff2e8; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-badge">안성 · 공도 · 평택 대표 지역 커뮤니티 (안공사)</div>
+      <h1>우리 동네 <span>찐 주민 7,557명</span>에게<br />사장님 가게를 가장 먼저 알리세요</h1>
+      <p>2018년 개설 후 8년간 쌓아 온 지역 생활 카페입니다. 로그인 없이 상품과 혜택을 비교하고, 간편하게 제휴 신청서를 작성해 보세요.</p>
+      <div style="margin:-10px 0 22px;">
+        <a href="#applySection" style="display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:10px; background:#f6bd60; color:#13382c; font-size:15px; font-weight:700; text-decoration:none; min-height:44px;">단가표 · 신청서 보기 ↓</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>7,557</strong><span>실거주 중심 카페 멤버</span></div>
+        <div class="stat"><strong>68,989</strong><span>누적 게시글 수</span></div>
+        <div class="stat"><strong>8년차</strong><span>2018.01.15 개설</span></div>
+        <div class="stat"><strong>가지 5단계</strong><span>네이버 카페 공식 등급</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2 class="sec-title">광고·제휴 상품 안내</h2>
+      <p class="sec-sub">모든 금액은 부가세(VAT) 포함 기준입니다. 원하시는 구성을 눌러 아래 신청서에 자동 반영하세요.</p>
+
+      <div class="plans">
+        <article class="plan">
+          <span class="plan-tag">가볍게 시작</span>
+          <h3>1회 홍보 체험</h3>
+          <div class="price">15,000원</div>
+          <div class="price-note">VAT 포함 · 1회성 게시</div>
+          <ul>
+            <li>홍보 게시판 게시글 1회 등록</li>
+            <li>지역 실거주 회원 대상 즉시 노출</li>
+            <li>신규 오픈 · 이벤트 단발 안내 추천</li>
+          </ul>
+          <button type="button" class="plan-btn" data-plan="1회 홍보 체험 (15,000원)">이 상품 선택</button>
+        </article>
+
+        <article class="plan">
+          <span class="plan-tag">월 정기 제휴</span>
+          <h3>1개월 제휴업체</h3>
+          <div class="price">50,000원</div>
+          <div class="price-note">VAT 포함 · 월 단위 운영</div>
+          <ul>
+            <li>업체 전용 게시판 신설</li>
+            <li>홍보글 주 5회 작성 가능 (일상글 자유)</li>
+            <li>제휴 기간 중 상호명 별명 사용 가능</li>
+          </ul>
+          <button type="button" class="plan-btn" data-plan="1개월 제휴업체 (50,000원)">이 상품 선택</button>
+        </article>
+
+        <article class="plan best">
+          <span class="plan-tag">BEST · 20% 할인 + 무료 배너</span>
+          <h3>6개월 제휴업체</h3>
+          <div class="price">240,000원</div>
+          <div class="price-note">VAT 포함 · 월 40,000원 (정가 대비 6만 원 절약)</div>
+          <ul>
+            <li>1개월 제휴 혜택 전체 포함</li>
+            <li><strong>카페 대문 배너 무료 노출</strong></li>
+            <li><strong>회원 게시글 하단 배너 무료</strong> (1,000×150px)</li>
+            <li>장기 노출로 동네 인지도 · 후기 누적</li>
+          </ul>
+          <button type="button" class="plan-btn" data-plan="6개월 제휴업체 (240,000원 · BEST)">이 상품 선택</button>
+        </article>
+      </div>
+
+      <div class="plans-sub">
+        <article class="plan">
+          <span class="plan-tag">10% 할인</span>
+          <h3>3개월 제휴업체</h3>
+          <div class="price">135,000원</div>
+          <div class="price-note">VAT 포함 · 월 45,000원 (1.5만 원 절약)</div>
+          <ul>
+            <li>전용 게시판 + 홍보글 주 5회</li>
+            <li>시즌 프로모션 · 신규 입점 적응기 추천</li>
+          </ul>
+          <button type="button" class="plan-btn" data-plan="3개월 제휴업체 (135,000원)">이 상품 선택</button>
+        </article>
+
+        <article class="plan">
+          <span class="plan-tag">30% 할인 · 최대 혜택</span>
+          <h3>12개월 연간 제휴</h3>
+          <div class="price">420,000원</div>
+          <div class="price-note">VAT 포함 · 월 35,000원 (18만 원 절약)</div>
+          <ul>
+            <li><strong>대문 + 게시글 하단 배너 무료</strong> (1,000×150px)</li>
+            <li>상단 고정 안내 우선 배정</li>
+          </ul>
+          <button type="button" class="plan-btn" data-plan="12개월 연간 제휴 (420,000원)">이 상품 선택</button>
+        </article>
+      </div>
+
+      <div class="banner-gift">
+        <strong>6개월·12개월 신청 특별 혜택:</strong> 카페 대문 배너 + 모든 회원 게시글 하단 배너(1,000×150px)를 별도 비용 없이 무료로 넣어 드립니다.<br />
+        <span style="font-size:13px;">* 아파트 분양·대형 인테리어·통신 등 프리미엄 배너 단독 패키지는 별도 문의(월 10~30만 원 선).</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">추천 업종</h2>
+      <p class="sec-sub">안성·공도·평택 경계 신도시·아파트 상권이라 객단가가 높은 생활 밀착 업종의 반응이 좋습니다.</p>
+      <div class="chips">
+        <span class="chip">입주청소 · 홈케어</span>
+        <span class="chip">에어컨 · 공조 · 줄눈</span>
+        <span class="chip">인테리어 · 가구</span>
+        <span class="chip">휴대폰 · 인터넷 · TV</span>
+        <span class="chip">보험 · 자동차</span>
+        <span class="chip">부동산 · 분양</span>
+        <span class="chip">학원 · 운동 · 키즈</span>
+        <span class="chip">병원 · 치과 · 약국</span>
+        <span class="chip">맛집 · 배달 · 카페</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">진행 절차 (4단계)</h2>
+      <p class="sec-sub">복잡한 왕복 없이 접수부터 게시판 오픈까지 빠르게 처리합니다.</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><strong>상품 선택</strong><span>1회 / 1·3·6·12개월 선택</span></div>
+        <div class="step"><span class="step-num">02</span><strong>신청서 전달</strong><span>양식 생성·복사 → 오픈채팅 전송</span></div>
+        <div class="step"><span class="step-num">03</span><strong>결제·서류 확인</strong><span>입금 계좌 개별 안내 · 사업자등록증 확인</span></div>
+        <div class="step"><span class="step-num">04</span><strong>게시판 오픈</strong><span>확인 후 2일 이내 전용 게시판 개설</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">제휴업체 활동 가이드</h2>
+      <p class="sec-sub">회원들의 신뢰를 지키기 위해 아래 5가지만 지켜 주세요. (동종 업종 중복 입점은 허용됩니다.)</p>
+      <div class="panel">
+        <ol class="rules">
+          <li><strong>제목 작성:</strong> 본문과 맞는 성의 있는 제목을 작성해 주세요. (과도한 특수문자·이모티콘 금지)</li>
+          <li><strong>첫 인사글 필수 정보:</strong> 상호명, 연락처, 주소, 업장 외관 사진(없으면 품목 사진)을 포함해 주세요.</li>
+          <li><strong>작성 횟수 &amp; 별명:</strong> 홍보글은 주 5회 가능(일상글 자유), 제휴 중 카페 별명은 상호명 사용이 가능합니다.</li>
+          <li><strong>회원 혜택(권장):</strong> 안공사 회원 인증·후기 작성 시 5~10% 할인 등 혜택을 주시면 반응이 훨씬 좋습니다.</li>
+          <li><strong>신뢰 유지:</strong> 부적절한 홍보·고객 기만·논란 등으로 카페 이미지 훼손 시 제휴 자격이 상실됩니다.</li>
+        </ol>
+        <label class="agree-box">
+          <input type="checkbox" id="agreeRules" />
+          <span>위 활동 가이드를 모두 확인했으며 동의합니다.</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="applySection">
+      <h2 class="sec-title">간편 제휴 신청 양식</h2>
+      <p class="sec-sub">입력 후 <strong>신청서 양식 만들기</strong>를 눌러 내용을 복사하신 뒤, 바로 아래 <strong>카톡 오픈채팅 열기</strong> 버튼으로 붙여 넣어 전송해 주세요.</p>
+      <div class="panel">
+        <div class="grid-2">
+          <div>
+            <label class="field" for="planSelect">선택 상품 *</label>
+            <select id="planSelect">
+              <option value="1회 홍보 체험 (15,000원)">1회 홍보 체험 (15,000원)</option>
+              <option value="1개월 제휴업체 (50,000원)">1개월 제휴업체 (50,000원)</option>
+              <option value="3개월 제휴업체 (135,000원)">3개월 제휴업체 (135,000원)</option>
+              <option value="6개월 제휴업체 (240,000원 · BEST)" selected>6개월 제휴업체 (240,000원 · BEST)</option>
+              <option value="12개월 연간 제휴 (420,000원)">12개월 연간 제휴 (420,000원)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="bizName">상호명 / 업장 전화번호 *</label>
+            <input type="text" id="bizName" placeholder="예: 공도클린홈케어 / 031-000-0000" />
+          </div>
+          <div>
+            <label class="field" for="bizType">업종 / 판매 품목 *</label>
+            <input type="text" id="bizType" placeholder="예: 입주청소, 에어컨 세척" />
+          </div>
+          <div>
+            <label class="field" for="ownerContact">담당자 성함 / 휴대폰 번호 *</label>
+            <input type="tel" id="ownerContact" placeholder="예: 김OO / 010-0000-0000" />
+          </div>
+          <div>
+            <label class="field" for="cafeNick">카페 닉네임 *</label>
+            <input type="text" id="cafeNick" placeholder="예: 공도클린" />
+          </div>
+          <div>
+            <label class="field" for="refNick">추천인 닉네임 (선택)</label>
+            <input type="text" id="refNick" placeholder="없으면 비워 두세요" />
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label class="field" for="memo">회원 혜택 또는 추가 문의 (선택)</label>
+          <textarea id="memo" placeholder="예: 안공사 회원 인증 시 10% 할인 / 희망 오픈일 등"></textarea>
+        </div>
+
+        <div style="margin-top:18px;">
+          <button type="button" class="btn-primary" id="copyBtn" style="width:100%;">신청서 양식 만들기</button>
+        </div>
+        <div class="copied-toast" id="toast"></div>
+
+        <div id="sendGuide" style="display:none; margin-top:16px; padding:18px; border-radius:14px; background:#eef4f1; border:2px solid #13382c;">
+          <div style="font-size:16px; font-weight:700; color:#13382c; margin-bottom:10px;">신청서 완성! 아래 3단계로 보내 주세요</div>
+          <ol style="margin:0 0 12px; padding-left:20px; font-size:14px; line-height:1.65; color:#1f2a24;">
+            <li><strong>아래 네모 칸 글을 복사</strong>하세요.<br /><span style="font-size:12.5px; color:#4f5d55;">(한 번 누르거나 꾹 눌러서 <strong>전체 선택 → 복사</strong>)</span></li>
+            <li>바로 아래 <strong>[카톡 오픈채팅 열기]</strong> 버튼을 누르세요.</li>
+            <li>열린 카톡방 입력창을 <strong>꾹 눌러 [붙여넣기] → 전송!</strong></li>
+          </ol>
+          <textarea id="resultBox" readonly style="min-height:190px; font-size:14px; line-height:1.55; background:#fff; border:1.5px solid #13382c; color:#1c2520;"></textarea>
+          <a class="btn-secondary" href="https://open.kakao.com/o/seZeqiPf" target="_blank" rel="noopener" style="width:100%; margin-top:12px; font-size:16px; font-weight:700;">카톡 오픈채팅 열기 (여기로 붙여넣기)</a>
+          <p style="margin:8px 0 0; font-size:12.5px; color:#4f5d55; text-align:center;">신청서를 보내 주시면 확인 후 입금 계좌와 일정을 안내해 드려요.</p>
+        </div>
+
+        <p style="margin:14px 0 0; font-size:13px; text-align:center;"><a href="https://cafe.naver.com/pyeonganlove" target="_blank" rel="noopener" style="color:#13382c; font-weight:600;">안성 공도 사람들(안공사) 카페 둘러보기 →</a></p>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div class="panel">
+        <details>
+          <summary>홍보 효과는 얼마나 꾸준히 노출해야 좋나요? <span>+</span></summary>
+          <p>지역 커뮤니티는 주민들이 가게 이름과 후기를 여러 번 보면서 신뢰가 쌓이는 구조입니다. 6개월 이상 장기 제휴 시 대문 배너와 게시글 하단 배너가 무료로 함께 노출되어 인지도 형성에 훨씬 유리합니다.</p>
+        </details>
+        <details>
+          <summary>동종 업종이 이미 있어도 입점할 수 있나요? <span>+</span></summary>
+          <p>네, 가능합니다. 안공사는 동종 업종 중복 입점을 허용하며, 각 업체 전용 게시판과 상호명 별명으로 공정하게 활동하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>입금 계좌와 사업자등록증 제출은 어떻게 하나요? <span>+</span></summary>
+          <p>개인정보 보호를 위해 입금 계좌는 신청서 접수 확인 후 개별 안내드립니다. 세금·증빙 및 업체 확인용 사업자등록증 사진도 카톡 오픈채팅으로 편하게 보내 주시면 됩니다.</p>
+        </details>
+        <details>
+          <summary>입금 후 언제부터 글을 쓸 수 있나요? <span>+</span></summary>
+          <p>입금 확인 후 영업일 기준 2일 이내에 전용 게시판 개설과 등업을 완료해 드립니다.</p>
+        </details>
+      </div>
+      <p class="charity">안공사 제휴 회비의 일부는 주변의 소외된 이웃에게 기부됩니다.</p>
+      <p class="note-draft">제휴·배너 문의: <a href="https://open.kakao.com/o/seZeqiPf" target="_blank" rel="noopener" style="color:#13382c; font-weight:600;">안공사 제휴문의 오픈채팅</a></p>
+    </section>
+  </main>
+
+<script>
+  const planSelect = document.getElementById('planSelect');
+  const agreeRules = document.getElementById('agreeRules');
+  const toast = document.getElementById('toast');
+
+  document.querySelectorAll('.plan-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      planSelect.value = btn.dataset.plan;
+      document.getElementById('applySection').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const resultBox = document.getElementById('resultBox');
+  const sendGuide = document.getElementById('sendGuide');
+  resultBox.addEventListener('click', () => {
+    resultBox.select();
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    if (!agreeRules.checked) {
+      toast.textContent = '위 [제휴업체 활동 가이드] 동의 체크를 먼저 눌러 주세요!';
+      toast.classList.add('show');
+      agreeRules.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const text = [
+      '[안공사 제휴 신청서]',
+      `1. 선택 상품: ${planSelect.value}`,
+      `2. 상호명/전화번호: ${document.getElementById('bizName').value || '(미입력)'}`,
+      `3. 업종/품목: ${document.getElementById('bizType').value || '(미입력)'}`,
+      `4. 담당자/연락처: ${document.getElementById('ownerContact').value || '(미입력)'}`,
+      `5. 카페 닉네임: ${document.getElementById('cafeNick').value || '(미입력)'}`,
+      `6. 추천인 닉네임: ${document.getElementById('refNick').value || '없음'}`,
+      `7. 활동 가이드 동의: 동의함`,
+      `8. 회원 혜택/문의: ${document.getElementById('memo').value || '없음'}`
+    ].join('\n');
+
+    resultBox.value = text;
+    sendGuide.style.display = 'block';
+    toast.classList.remove('show');
+    resultBox.select();
+    sendGuide.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+</body>
+</html>
