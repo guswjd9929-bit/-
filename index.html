@@ -250,6 +250,9 @@
   .rc input:focus-visible ~ .dot{outline:2px solid var(--gold-deep);outline-offset:2px}
   .rc:active{transform:scale(.995)}
   .seg{display:inline-flex;background:#f1ebdd;border-radius:12px;padding:4px;gap:4px;max-width:100%}
+  .seg.wrap{display:flex;flex-wrap:wrap;background:transparent;padding:0;gap:7px}
+  .seg.wrap span{background:#f1ebdd;border:1px solid var(--line);padding:0 15px;font-size:14.5px;min-height:42px;border-radius:999px}
+  .seg.wrap input:checked + span{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
   .seg label{position:relative;cursor:pointer}
   .seg input{position:absolute;opacity:0;pointer-events:none}
   .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:9px;font-size:15px;color:#5c5647;font-weight:500}
@@ -607,9 +610,33 @@
           </div>
         </div>
 
+        <!-- 연애·결혼 상태 / 현재 상태 -->
+        <div class="field" data-field="marital">
+          <div class="flabel"><span>7. 연애 · 결혼 상태</span><span class="opt">선택 · 맞춤 풀이 정확도 UP</span></div>
+          <p class="fhelp">눌러 주시면 상황에 딱 맞게 풀이해 드려요! (예: 미혼은 결혼·인연 적기, 기혼은 배우자·가정 흐름)</p>
+          <div class="seg wrap" role="radiogroup" aria-label="연애 결혼 상태">
+            <label><input type="radio" name="marital" value="미혼"><span>미혼</span></label>
+            <label><input type="radio" name="marital" value="연애·썸 중"><span>연애·썸 중</span></label>
+            <label><input type="radio" name="marital" value="기혼"><span>기혼</span></label>
+            <label><input type="radio" name="marital" value="재혼·기타"><span>재혼·기타</span></label>
+            <label><input type="radio" name="marital" value="비공개"><span>비공개</span></label>
+          </div>
+        </div>
+
+        <div class="field" data-field="status">
+          <div class="flabel"><span>8. 현재 상태</span><span class="opt">선택</span></div>
+          <div class="seg wrap" role="radiogroup" aria-label="현재 상태">
+            <label><input type="radio" name="status" value="학생"><span>학생</span></label>
+            <label><input type="radio" name="status" value="직장인"><span>직장인</span></label>
+            <label><input type="radio" name="status" value="취준·이직"><span>취준·이직</span></label>
+            <label><input type="radio" name="status" value="사업·프리"><span>사업·프리</span></label>
+            <label><input type="radio" name="status" value="주부·기타"><span>주부·기타</span></label>
+          </div>
+        </div>
+
         <!-- 질문 -->
         <div class="field" data-field="question">
-          <label class="flabel" for="question"><span>7. 궁금한 질문 1개 (궁합은 상대방 정보 포함)</span><span class="opt">선택 · 300자 이내</span></label>
+          <label class="flabel" for="question"><span>9. 궁금한 질문 1개 (궁합은 상대방 정보 포함)</span><span class="opt">선택 · 300자 이내</span></label>
           <p class="fhelp">가장 알고 싶은 것 하나를 적어 주세요. <b>커플·재회 궁합</b>을 고르신 분은 여기에 <b>상대방 이름(별명)·성별·양/음력·생년월일(시간 모르면 생략)</b>과 관계(썸/연인/전연인)를 함께 적어 주세요!</p>
           <textarea id="question" name="question" maxlength="300" placeholder="예: 2027년 이직해도 될까요? / [궁합] 상대: 민수(남), 양력 1998.05.12, 재회 가능성 궁금해요."></textarea>
           <p class="counter" id="qCounter">0 / 300</p>
@@ -810,6 +837,8 @@
     var p = form.querySelector('input[name="product"]:checked');
     var g = form.querySelector('input[name="gender"]:checked');
     var c = form.querySelector('input[name="calendar"]:checked');
+    var mr = form.querySelector('input[name="marital"]:checked');
+    var st = form.querySelector('input[name="status"]:checked');
     return {
       product: p ? p.value : "",
       name: $("name").value.trim(),
@@ -819,6 +848,8 @@
       y: ySel.value, m: mSel.value, d: dSel.value,
       unknown: timeUnknown.checked,
       hh: hSel.value, mm: minSel.value,
+      marital: mr ? mr.value : "",
+      status: st ? st.value : "",
       question: q.value.trim()
     };
   }
@@ -847,6 +878,8 @@
       timeUnknown.checked = !!d.unknown;
       syncTime();
       if (!d.unknown) { hSel.value = d.hh || ""; minSel.value = d.mm || ""; }
+      if (d.marital) setRadio("marital", d.marital);
+      if (d.status) setRadio("status", d.status);
       q.value = typeof d.question === "string" ? d.question.slice(0, 300) : "";
     } catch (e) {}
     syncCalendar(); syncTime(); syncCounter();
@@ -939,6 +972,8 @@
     } else {
       lines.push("· 태어난 시간: " + pad2(parseInt(d.hh, 10)) + "시 " + pad2(parseInt(d.mm, 10)) + "분");
     }
+    if (d.marital) lines.push("· 연애/결혼 상태: " + d.marital);
+    if (d.status) lines.push("· 현재 상태: " + d.status);
     lines.push("· 궁금한 질문: " + (d.question ? d.question : "(없음)"));
     lines.push("");
     lines.push("— 위 내용으로 신청합니다. 입금 안내 받은 뒤 입금하겠습니다.");
