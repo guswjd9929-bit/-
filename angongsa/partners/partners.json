@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2027-01-02",
+  "partners": [
+    {
+      "name": "휴대폰맛집",
+      "category": "생활·서비스",
+      "url": "http://pf.kakao.com/_bTGxfG",
+      "note": "안성시 아양1로 84 · 무료 주차 · 시세표/카톡 상담",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "name": "안성공도 센트럴카운티",
+      "category": "부동산·금융",
+      "url": "https://naver.me/x0O5rP4O",
+      "note": "분양·임대 즉시입주 · 3년 잔금유예 (문의 1599-1503)",
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "name": "안성 금호어울림 더프라임",
+      "category": "부동산·금융",
+      "url": "https://naver.me/xONgBHuE",
+      "note": "25평·30평 전세 안내 (문의 031-830-3995)",
+      "updatedAt": "2027-01-02"
+    }
+  ]
+}
