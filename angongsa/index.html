@@ -251,6 +251,127 @@
   }
   .banner-gift strong { color: #3d2405; }
 
+  /* REFERRAL EVENT */
+  .referral-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fffdf8 0%, #ffffff 58%);
+    border: 1.5px solid rgba(200, 125, 32, 0.42);
+    border-radius: 20px;
+    padding: 24px 22px 18px;
+    box-shadow: 0 10px 28px rgba(19, 56, 44, 0.06);
+  }
+  .referral-card::after {
+    content: "";
+    position: absolute;
+    right: -48px;
+    top: -48px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 125, 32, 0.16) 0%, rgba(200, 125, 32, 0) 70%);
+    pointer-events: none;
+  }
+  .referral-kicker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--amber-soft);
+    color: #7a4a0c;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .referral-card .sec-title { margin-bottom: 8px; }
+  .referral-lead {
+    position: relative;
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--ink);
+    max-width: 640px;
+  }
+  .referral-lead strong { color: var(--forest); }
+  .referral-gift {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(200, 125, 32, 0.3);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .referral-gift-num {
+    flex: 0 0 auto;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--amber);
+    letter-spacing: -0.01em;
+  }
+  .referral-gift-text {
+    font-size: 14.5px;
+    color: #5b380b;
+    line-height: 1.45;
+  }
+  .referral-gift-text strong { color: #3d2405; }
+  .referral-gift-text small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: #7a5a2e;
+  }
+  .referral-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .referral-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .referral-box {
+    background: #fbf8f1;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .referral-box h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    color: var(--forest);
+  }
+  .referral-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .referral-list li { margin-bottom: 5px; }
+  .referral-list li:last-child { margin-bottom: 0; }
+  .referral-list strong { color: var(--ink); }
+  .referral-link {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(19, 56, 44, 0.14);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+  .referral-link a {
+    color: var(--forest);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
   /* STEPS */
   .steps {
     display: grid;
@@ -458,6 +579,17 @@
     }
     .banner-gift { color: #f4d8a8; }
     .banner-gift strong { color: #ffe8c2; }
+    .referral-card {
+      background: linear-gradient(180deg, #1d1a13 0%, #16231e 58%);
+    }
+    .referral-kicker { color: #f4d8a8; }
+    .referral-lead strong { color: #9be0c4; }
+    .referral-gift-text { color: #f4d8a8; }
+    .referral-gift-text strong { color: #ffe8c2; }
+    .referral-gift-text small { color: #d9b984; }
+    .referral-box { background: #121c18; }
+    .referral-box h3 { color: #dff2e8; }
+    .referral-link a { color: #9be0c4; }
     input[type="text"], input[type="tel"], select, textarea {
       background: #101b17;
       color: #f1f4f2;
@@ -655,8 +787,8 @@
             <input type="text" id="cafeNick" placeholder="예: 공도클린" />
           </div>
           <div>
-            <label class="field" for="refNick">추천인 닉네임 (선택)</label>
-            <input type="text" id="refNick" placeholder="없으면 비워 두세요" />
+            <label class="field" for="refNick">추천인 안공사 카페 닉네임 (선택)</label>
+            <input type="text" id="refNick" placeholder="추천해 주신 분 닉네임 (없으면 비워 두세요)" />
           </div>
         </div>
 
@@ -686,6 +818,40 @@
       </div>
     </section>
 
+    <section id="referralSection">
+      <div class="referral-card">
+        <span class="referral-kicker">🎁 추천 감사 이벤트</span>
+        <h2 class="sec-title">우리 동네 좋은 가게 추천 감사 이벤트</h2>
+        <p class="referral-lead">안성·공도(및 인접 평택 생활권)에서 직접 가 보고 믿음이 간 가게가 있으신가요? 추천해 주신 가게가 안공사 정식 제휴로 입점하고 입금 확인까지 끝나면, 추천해 주신 분께 감사한 마음을 담아 모바일 상품권을 보내 드립니다.</p>
+
+        <div class="referral-gift">
+          <span class="referral-gift-num">10%</span>
+          <span class="referral-gift-text"><strong>첫 결제 금액의 10% 상당 모바일 상품권</strong><small>네이버페이 · 기프티콘 등 편하게 받으실 수 있는 형태로</small></span>
+        </div>
+
+        <div class="referral-grid">
+          <div class="referral-box">
+            <h3>참여 방법</h3>
+            <ol class="referral-list">
+              <li>사장님께 <strong>안공사 입점 안내 링크</strong>를 전해 주세요.</li>
+              <li>입점 문의 시 <strong>추천인 안공사 카페 닉네임</strong>을 적어 달라고 말씀해 주세요.</li>
+            </ol>
+          </div>
+          <div class="referral-box">
+            <h3>지급 기준</h3>
+            <ul class="referral-list">
+              <li><strong>입점 및 입금 확인이 완료된 후</strong> 지급</li>
+              <li><strong>최초 문의 시</strong> 기재된 추천인 카페 닉네임 1분께 쪽지 확인 후 발송</li>
+              <li>첫 결제 1건 기준 · 재계약 제외</li>
+              <li>본인 업체 추천 제외</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="referral-link">입점 안내 링크 <a href="https://guswjd9929-bit.github.io/-/angongsa/">guswjd9929-bit.github.io/-/angongsa/</a></p>
+      </div>
+    </section>
+
     <section class="faq">
       <h2 class="sec-title">자주 묻는 질문</h2>
       <div class="panel">
@@ -704,6 +870,10 @@
         <details>
           <summary>입금 후 언제부터 글을 쓸 수 있나요? <span>+</span></summary>
           <p>입금 확인 후 영업일 기준 2일 이내에 전용 게시판 개설과 등업을 완료해 드립니다.</p>
+        </details>
+        <details>
+          <summary>지인 가게를 추천하면 어떻게 되나요? <span>+</span></summary>
+          <p>안성·공도(및 인접 평택 생활권)의 믿을 수 있는 가게를 추천해 주시고, 사장님께서 입점 문의 시 <strong>추천인 안공사 카페 닉네임</strong>을 적어 주시면 됩니다. 정식 입점과 입금 확인이 끝난 뒤 최초 문의에 기재된 닉네임 1분께 쪽지로 확인해, 첫 결제 1건 기준으로 첫 결제 금액의 10% 상당 모바일 상품권을 보내 드립니다. (재계약·본인 업체 추천 제외)</p>
         </details>
       </div>
       <p class="charity">안공사 제휴 회비의 일부는 주변의 소외된 이웃에게 기부됩니다.</p>
@@ -742,7 +912,7 @@
       `3. 업종/품목: ${document.getElementById('bizType').value || '(미입력)'}`,
       `4. 담당자/연락처: ${document.getElementById('ownerContact').value || '(미입력)'}`,
       `5. 카페 닉네임: ${document.getElementById('cafeNick').value || '(미입력)'}`,
-      `6. 추천인 닉네임: ${document.getElementById('refNick').value || '없음'}`,
+      `6. 추천인 안공사 카페 닉네임: ${document.getElementById('refNick').value || '없음'}`,
       `7. 활동 가이드 동의: 동의함`,
       `8. 회원 혜택/문의: ${document.getElementById('memo').value || '없음'}`
     ].join('\n');
